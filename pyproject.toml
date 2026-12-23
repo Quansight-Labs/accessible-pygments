@@ -81,7 +81,7 @@ dev = [
 ]
 
 [tool.hatch.build.targets]
-sdist = { exclude = ["/.github", "/docs", "/test", "/scripts"] }
+sdist = { exclude = ["/.github", "/docs", "/scripts"] }
 wheel = { packages = ["a11y_pygments"] }
 
 [tool.hatch.envs.dev]
