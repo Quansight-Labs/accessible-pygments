@@ -2,29 +2,48 @@ from __future__ import annotations
 
 import logging
 import os
+import tomllib
 
+from importlib import import_module
 from pathlib import Path
 
 from pygments.formatters import HtmlFormatter
-from pygments.styles import get_style_by_name
+from pygments.style import Style
 from pygments.token import Text
-from setuptools import find_packages
 
 log = logging.getLogger(__name__)
 
+REPO = Path(__file__).parents[2]
+
 
 def find_all_themes_packages() -> list[str]:
-    """Finds the currently supported themes in the a11y_pygments package.
+    """Finds the themes registered as Pygments styles in pyproject.toml.
+
+    This reads pyproject.toml, not the installed metadata, so a new theme is found
+    without reinstalling the package.
 
     Returns:
-        themes: list of themes under the a11y_pygments package
+        themes: list of theme module names, in the order they are registered
     """
-    exclude = {"test", "scripts", "a11y_pygments", "a11y_pygments.utils"}
-    packages = set(find_packages())
-    themes = list(packages - exclude)
-    # drop the a11y_pygments part of the pkg name
-    themes = [x.split(".")[1] for x in themes]
+    with open(REPO / "pyproject.toml", "rb") as f:
+        entry_points = tomllib.load(f)["project"]["entry-points"]["pygments.styles"]
+
+    for name, target in entry_points.items():
+        expected = f"a11y_pygments.{name.replace('-', '_')}.style:Theme"
+        if target != expected:
+            raise ValueError(f"Entry point {name} should be {expected!r}")
+
+    themes = [name.replace("-", "_") for name in entry_points]
+    folders = {p.parent.name for p in REPO.glob("a11y_pygments/*/style.py")}
+    if unregistered := sorted(folders - set(themes)):
+        raise ValueError(f"Themes without an entry point: {', '.join(unregistered)}")
     return themes
+
+
+def load_style(theme: str) -> type[Style]:
+    """Import the style class of a theme, given its name or its module name."""
+    module = import_module(f"a11y_pygments.{theme.replace('-', '_')}.style")
+    return module.Theme
 
 
 def get_themes_names() -> list[str]:
@@ -47,7 +66,7 @@ def generate_css(themes: list[str], save_dir: str | Path):
     assert save_dir, "Must provide directory"
 
     for theme in themes:
-        style = get_style_by_name(theme)
+        style = load_style(theme)
         formatter = HtmlFormatter(style=style, full=True, hl_lines=[2, 3, 4])
         css = formatter.get_style_defs()
         color = style.style_for_token(Text)["color"]
