@@ -39,6 +39,10 @@ jobs:
         pip install pygments>=1.5
         pip install -e .[dev]
 
+    - name: Check the generated theme docs are up to date 🔍
+      run: |
+        python scripts/update_theme_docs.py --check
+
     - name: Build the demo pages 📚
       run: |
         python test/run_css.py --save-dir docs
