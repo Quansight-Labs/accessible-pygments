@@ -14,8 +14,7 @@ Welcome! And thanks for taking your time to contribute to this project 🤩
     - [Where to add a new theme 👩🏼‍🎨](#where-to-add-a-new-theme-)
     - [Customize your `style.py` file](#customize-your-stylepy-file)
     - [Visualize and debug your theme](#visualize-and-debug-your-theme)
-    - [Update the `README.md` file](#update-the-readmemd-file)
-      - [Add your theme to our static page](#add-your-theme-to-our-static-page)
+    - [Generate the documentation](#generate-the-documentation)
     - [Create a Pull Request](#create-a-pull-request)
 
 ## Submit an issue 📬
@@ -54,16 +53,17 @@ You will need to have the following installed locally:
    ```console
     $ hatch env show
    ┏━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┓
-   ┃ Name    ┃ Type    ┃ Dependencies ┃ Scripts           ┃
+   ┃ Name    ┃ Type    ┃ Features     ┃ Scripts           ┃
    ┡━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━┩
    │ default │ virtual │              │                   │
    ├─────────┼─────────┼──────────────┼───────────────────┤
-   │ dev     │ virtual │              │ css               │
+   │ dev     │ virtual │ dev          │ check_theme_docs  │
+   │         │         │              │ create_css        │
+   │         │         │              │ lint              │
    │         │         │              │ render_html       │
-   |         |         |              | update_theme_docs |
+   │         │         │              │ update_theme_docs │
    ├─────────┼─────────┼──────────────┼───────────────────┤
-   │ test    │ virtual │ hypothesis   │ tests             │
-   │         │         │ pytest       │                   │
+   │ test    │ virtual │ tests        │ tests             │
    └─────────┴─────────┴──────────────┴───────────────────┘
    ```
 
@@ -99,30 +99,40 @@ hatch run dev:lint
 
 ### Where to add a new theme 👩🏼‍🎨
 
-Our package is divided by themes, where each folder has the style of each theme, a description in Markdown and the source CSS file.
+Each theme has its own folder in `a11y_pygments`:
 
 ```text
 ├── a11y_pygments
 │   ├── a11y_dark
+│   │   ├── __init__.py
 │   │   ├── style.py
-│   │   ├── style.css
-│   │   ├── README.md
-│   ├── a11y_light
-│   │   ├── style.py
-│   │   ├── style.css
-│   │   ├── README.md
+│   │   ├── README.md     (generated)
+│   │   ├── images        (generated)
 ```
 
-To add a new theme, please create a folder with your new theme name, like `white-cats` and add the three files
-described before (so that it matches the rest of the themes).
+To add a new theme:
+
+1. Create a folder with the name of your theme in snake case, like `white_cats`, with an empty `__init__.py` file.
+2. Add a `style.py` file to the folder, as described in the next section.
+3. Register your theme in the `[project.entry-points."pygments.styles"]` section of `pyproject.toml`:
+
+   ```toml
+   white-cats = "a11y_pygments.white_cats.style:Theme"
+   ```
+
+4. [Generate the documentation](#generate-the-documentation).
+
+To update an existing theme, edit its `style.py` file and then generate the documentation.
 
 ### Customize your `style.py` file
 
-You can use as a base one of our existing themes, this file needs to define a new class named `Theme` with the new colors and rules you want.
+You can use one of our existing themes as a base. This file needs to define a class named `Theme` with your colors and rules.
+Describe your theme in the docstring of the class, as it is used in the theme README.
+If you are porting a theme or color palette developed elsewhere, please acknowledge your sources there.
 
 > **NOTE** 📝
-> Please try to encapsulate all the raw colors in the `Colors` `enum` and call them in the rules section.
-> This will help us with maintenance 🙏.
+> Please define all the raw colors in the `Colors` class and use them in the rules section.
+> The contrast table in the theme README is generated from this class.
 
 ### Visualize and debug your theme
 
@@ -132,44 +142,34 @@ While working on your theme, it might be helpful to generate example HTML files 
 hatch run dev:render_html
 ```
 
-The HTML files are generated from sample source code files located under `tests/scripts`.
+The HTML files are generated from the sample source code files in `test/scripts`, and saved in `docs/_build/<your-theme>`.
+You can also open `docs/index.html` in your browser to see all the languages at the same time.
 
-If successful, you should be able to see the results of your new theme applied to those code files under `docs/_build/<your-theme>`.
+### Generate the documentation
 
-If you prefer to inspect the CSS separately from the HTML, use the following command:
-
-```bash
-hatch run dev:create_css
-```
-
-This will add the CSS file under `docs/_build/css/<your-theme>.css`.
-
-### Update the `README.md` file
-
-Once you are happy with the colors and the rules in the style file, please update the README for your new theme! You can generate a README with the following command:
+Once you are happy with your theme, run:
 
 ```bash
 hatch run dev:update_theme_docs your_theme_module_name
 ```
 
-This script will:
+This will:
 
-- generate a table of contrast ratios of the colors you've chosen and their compliance with WCAG,
-- pull the docstring from the `Theme` class and put it in the README as the description for your theme (if you are porting a theme or color
-  palette developed elsewhere please acknowledge your source(s) in the docstring of the `Theme` class),
-- take a screenshot of your theme applied to a code sample, save it at `a11y_pygments/<your_theme>/images/<your_theme>.png`, and embed it in the theme README.
+- create the theme README, with its description and a table of contrast ratios,
+- take a screenshot of the theme and save it in its `images` folder,
+- add the theme to the AAA or AA list in the [main README](README.md), based on its lowest contrast ratio,
+- add the theme to the dropdown of the demo page.
 
-Also, don't forget to add the name of your theme to our list of supported themes in the [main README](README.md).
+The command fails if any text color has a contrast below 4.5:1 (WCAG AA) against the background.
 
-#### Add your theme to our static page
+If your theme is color-blind friendly, you can add a note after its link in the main README.
+Notes are kept when the list is generated again.
 
-We have a demo page where you will be able to change the style of different languages at the same time.
-To add your new theme:
+To check that everything is up to date, as we do in CI, run:
 
-1. Open the `[docs/index.html](docs/index.html)` file.
-2. Add your new theme name to the `themes` section:
-
-With this change, you will be able to open `docs/index.html` in your favorite browser and find your new theme in our demo!
+```bash
+hatch run dev:check_theme_docs
+```
 
 ### Create a Pull Request
 
