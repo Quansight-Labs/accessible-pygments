@@ -6,7 +6,7 @@ Unlike most Pygments styles, every theme here meets the WCAG contrast guidelines
 
 - **Readable.** Text has a contrast of at least 4.5:1 against the theme background (WCAG AA), and at least 7:1 (AAA) in some themes. Only 9 of the 50 styles built into Pygments 2.21.1 reach 4.5:1.
 - **16 themes.** 7 light and 9 dark, including versions of the GitHub, Gotthard and Blinds themes.
-- **Color-blind friendly options.** They are marked in the [list of themes](https://github.com/Quansight-Labs/accessible-pygments#themes).
+- **Color-blind friendly options.** They are marked in the [list of themes](https://github.com/Quansight-Labs/accessible-pygments#themes-).
 - **Already in use.** The [PyData Sphinx Theme](https://github.com/pydata/pydata-sphinx-theme) uses the `a11y-high-contrast` themes by default.
 - **Lightweight.** Pygments is the only dependency.
 
@@ -14,7 +14,7 @@ Unlike most Pygments styles, every theme here meets the WCAG contrast guidelines
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | ![Bash script in the a11y-light theme: dark text with red, green, purple and brown accents on a light gray background](https://raw.githubusercontent.com/Quansight-Labs/accessible-pygments/main/a11y_pygments/a11y_light/images/a11y-light.png) | ![Bash script in the a11y-dark theme: light text with orange, green, yellow and lilac accents on a dark gray background](https://raw.githubusercontent.com/Quansight-Labs/accessible-pygments/main/a11y_pygments/a11y_dark/images/a11y-dark.png) |
 
-**[Try all the themes in the online demo](https://quansight-labs.github.io/accessible-pygments/)**
+✨ **[Try all the themes in the online demo](https://quansight-labs.github.io/accessible-pygments/)** ✨
 
 In Sphinx, using a theme takes one line in `conf.py`:
 
@@ -24,9 +24,9 @@ pygments_style = "a11y-light"
 
 ---
 
-## Getting started
+## Getting started 📖
 
-### 1. Install the package
+### 1. Install the package 💻
 
 You need Python 3.11 or newer. Use pip:
 
@@ -44,7 +44,7 @@ If you build your documentation in CI, add `accessible-pygments` to its dependen
 
 ### 2. Choose a theme
 
-Pick one from the [demo](https://quansight-labs.github.io/accessible-pygments/) or the [list of themes](https://github.com/Quansight-Labs/accessible-pygments#themes), and use its name in the next step.
+Pick one from the [demo](https://quansight-labs.github.io/accessible-pygments/) or the [list of themes](https://github.com/Quansight-Labs/accessible-pygments#themes-), and use its name in the next step.
 
 ### 3. Use the theme
 
@@ -95,7 +95,7 @@ pygmentize -S a11y-light -f html -a .highlight > pygments.css
 
 ---
 
-## Themes
+## Themes ♿
 
 The themes are grouped by the [WCAG 2.1 contrast level](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) that all their text colors meet.
 Each link has a screenshot and the contrast ratio of every color.
@@ -135,12 +135,12 @@ Each link has a screenshot and the contrast ratio of every color.
 
 ---
 
-## Contributing
+## Contributing 🌱
 
 New themes, fixes and ideas are welcome. The [contributing guide](CONTRIBUTING.md) explains how to set up the project and add a theme.
 Everyone taking part is asked to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Acknowledgments
+## Acknowledgments 🤝
 
 These projects inspired one or more of the themes:
 
@@ -151,6 +151,6 @@ These projects inspired one or more of the themes:
 - [blinds VSCode themes](https://github.com/orbulant/blinds-theme).
 - [greative VSCode theme](https://github.com/SumanKhdka/Greative-vscode-Theme).
 
-## License
+## License 📑
 
 [BSD 3-Clause](LICENSE)
