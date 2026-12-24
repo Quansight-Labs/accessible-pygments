@@ -94,7 +94,6 @@ features = ["tests"]
 [tool.hatch.envs.dev.scripts]
 lint = "pre-commit run --all-files"
 render_html = "python scripts/render_html.py"
-create_css = "python scripts/run_css.py --save-dir docs/_build"
 update_theme_docs = "python scripts/update_theme_docs.py"
 check_theme_docs = "python scripts/update_theme_docs.py --check"
 
