@@ -15,14 +15,24 @@ from pygments.token import (
 )
 
 
+# Colors from @primer/primitives 11.10.1, assigned as in github-vscode-theme 6.8.0
 class Colors:
-    comment = "#66707b"  # grey[5]
-    red = "#a0111f"  # red[5]
-    orange = "#702c00"  # orange[6]
-    green = "#024c1a"  # green[6]
-    blue = "#023b95"  # blue[6]
-    purple = "#622cbc"  # purple[5]
-    black = "#24292f"  # fg.default
+    comment = "#59636e"  # prettylights-syntax-comment
+    red = "#a0111f"  # prettylights-syntax-keyword
+    orange = "#702c00"  # prettylights-syntax-variable
+    blue = "#023b95"  # prettylights-syntax-constant
+    light_blue = "#032563"  # prettylights-syntax-string
+    purple = "#512598"  # prettylights-syntax-entity
+    black = "#010409"  # fgColor-default
+
+
+# Not used yet: the colors GitHub uses for diffs
+class DiffColors:
+    deleted = "#6e011a"  # prettylights-syntax-markup-deleted-text
+    deleted_background = "#fff0ee"  # prettylights-syntax-markup-deleted-bg
+    inserted = "#024c1a"  # prettylights-syntax-markup-inserted-text
+    inserted_background = "#d2fedb"  # prettylights-syntax-markup-inserted-bg
+    hunk = "#622cbc"  # prettylights-syntax-meta-diff-range
 
 
 class Theme(Style):
@@ -47,39 +57,39 @@ class Theme(Style):
         # Keyword.Pseudo:            "",            # class: 'kp'
         # Keyword.Reserved:          "",            # class: 'kr'
         Keyword.Type: Colors.red,  # class: 'kt'
-        Operator: Colors.green,  # class: 'o'
-        Operator.Word: Colors.purple,  # class: 'ow'
+        Operator: Colors.red,  # class: 'o'
+        Operator.Word: Colors.red,  # class: 'ow'
         Punctuation: Colors.black,  # class: 'p'
-        Name: Colors.purple,  # class: 'n'
-        Name.Attribute: Colors.orange,  # class: 'na'
-        Name.Builtin: Colors.orange,  # class: 'nb'
-        Name.Builtin.Pseudo: Colors.orange,  # class: 'bp'
-        Name.Class: Colors.blue,  # class: 'nc'
+        Name: Colors.black,  # class: 'n'
+        Name.Attribute: Colors.blue,  # class: 'na'
+        Name.Builtin: Colors.purple,  # class: 'nb'
+        Name.Builtin.Pseudo: Colors.blue,  # class: 'bp'
+        Name.Class: Colors.orange,  # class: 'nc'
         Name.Constant: Colors.blue,  # class: 'no'
-        Name.Decorator: Colors.orange,  # class: 'nd'
-        Name.Entity: Colors.green,  # class: 'ni'
-        Name.Exception: Colors.purple,  # class: 'ne'
-        Name.Function: Colors.blue,  # class: 'nf'
+        Name.Decorator: Colors.purple,  # class: 'nd'
+        Name.Entity: Colors.red,  # class: 'ni'
+        Name.Exception: Colors.blue,  # class: 'ne'
+        Name.Function: Colors.purple,  # class: 'nf'
         Name.Property: Colors.blue,  # class: 'py'
         Name.Label: Colors.orange,  # class: 'nl'
         Name.Namespace: Colors.black,  # class: 'nn'
         # Name.Other:                "",            # class: 'nx'
-        Name.Tag: Colors.green,  # class: 'nt'
+        Name.Tag: Colors.blue,  # class: 'nt'
         Name.Variable: Colors.orange,  # class: 'nv'
-        Name.Variable.Magic: Colors.orange,
+        Name.Variable.Magic: Colors.blue,
         # Name.Variable.Class:       "",            # class: 'vc'
         # Name.Variable.Global:      "",            # class: 'vg'
         # Name.Variable.Instance:    "",            # class: 'vi'
-        Number: Colors.orange,  # class: 'm'
+        Number: Colors.blue,  # class: 'm'
         # Number.Float:              "",            # class: 'mf'
         # Number.Hex:                "",            # class: 'mh'
         # Number.Integer:            "",            # class: 'mi'
         # Number.Integer.Long:       "",            # class: 'il'
         # Number.Oct:                "",            # class: 'mo'
-        Literal: Colors.orange,  # class: 'l'
+        Literal: Colors.blue,  # class: 'l'
         # Literal.Date:              "",            # class: 'ld'
-        String: Colors.blue,  # class: 's'
-        String.Backtick: Colors.blue,  # class: 'sb'
+        String: Colors.light_blue,  # class: 's'
+        String.Backtick: Colors.light_blue,  # class: 'sb'
         # String.Char:               "",            # class: 'sc'
         # String.Doc:                "",            # class: 'sd'
         # String.Double:             "",            # class: 's2'
@@ -87,7 +97,7 @@ class Theme(Style):
         # String.Heredoc:            "",            # class: 'sh'
         # String.Interpol:           "",            # class: 'si'
         # String.Other:              "",            # class: 'sx'
-        String.Regex: Colors.blue,  # class: 'sr'
+        String.Regex: Colors.light_blue,  # class: 'sr'
         # String.Single:             "",            # class: 's1'
         String.Symbol: Colors.blue,  # class: 'ss'
         # Generic:                   "",            # class: 'g'

@@ -14,9 +14,10 @@ Highlight color: ![#0969da4a](https://via.placeholder.com/20/0969da4a/0969da4a.p
 
 | Color                                             | Hex       | Ratio    | Normal text | Large text |
 | ------------------------------------------------- | --------- | -------- | ----------- | ---------- |
-| ![#6e7781](../../a11y_pygments/assets/6e7781.png) | `#6e7781` | 4.5 : 1  | AA          | AAA        |
-| ![#b35900](../../a11y_pygments/assets/b35900.png) | `#b35900` | 4.8 : 1  | AA          | AAA        |
-| ![#8a4600](../../a11y_pygments/assets/8a4600.png) | `#8a4600` | 7.1 : 1  | AAA         | AAA        |
+| ![#59636e](../../a11y_pygments/assets/59636e.png) | `#59636e` | 6.1 : 1  | AA          | AAA        |
+| ![#bc4c00](../../a11y_pygments/assets/bc4c00.png) | `#bc4c00` | 5.0 : 1  | AA          | AAA        |
+| ![#953800](../../a11y_pygments/assets/953800.png) | `#953800` | 7.4 : 1  | AAA         | AAA        |
 | ![#0550ae](../../a11y_pygments/assets/0550ae.png) | `#0550ae` | 7.6 : 1  | AAA         | AAA        |
-| ![#8250df](../../a11y_pygments/assets/8250df.png) | `#8250df` | 5.0 : 1  | AA          | AAA        |
-| ![#24292f](../../a11y_pygments/assets/24292f.png) | `#24292f` | 14.7 : 1 | AAA         | AAA        |
+| ![#0a3069](../../a11y_pygments/assets/0a3069.png) | `#0a3069` | 12.8 : 1 | AAA         | AAA        |
+| ![#6639ba](../../a11y_pygments/assets/6639ba.png) | `#6639ba` | 7.3 : 1  | AAA         | AAA        |
+| ![#1f2328](../../a11y_pygments/assets/1f2328.png) | `#1f2328` | 15.8 : 1 | AAA         | AAA        |
