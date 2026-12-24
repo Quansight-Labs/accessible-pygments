@@ -6,6 +6,7 @@ Usage::
     python test/render_html.py
 """
 
+import logging
 import os
 
 from pathlib import Path
@@ -71,6 +72,9 @@ def render_html(themes: list, languages=languages, outdir=outdir):
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO, format="%(levelname)s %(name)s: %(message)s"
+    )
     # get names of all themes
     themes = get_themes_names()
     render_html(themes)
