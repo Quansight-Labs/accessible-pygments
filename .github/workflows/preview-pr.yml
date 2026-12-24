@@ -1,11 +1,23 @@
-name: Deploy PR previews on GH pages
+# Builds the demo site (docs/) once per run, then deploys it to the gh-pages branch:
+#
+# - pull request: to pr-preview/pr-<number>, with a comment linking to the preview
+# - closed pull request: nothing is built, its preview is removed
+# - push to main: to the root of the branch, keeping the previews of open PRs
+#
+# GitHub Pages serves that branch, so the source in Settings > Pages must be
+# "Deploy from a branch" (gh-pages, root). Fork and Dependabot PRs are built, but
+# get no preview.
+name: Deploy the demo site and PR previews
 
 on:
   push:
     branches: [main]
   pull_request:
+    # closed removes the preview
+    types: [opened, reopened, synchronize, closed]
 
-concurrency: preview-${{ github.ref }}
+# github.ref is the base branch once a PR is merged, so use the PR number
+concurrency: preview-${{ github.event.pull_request.number || github.ref }}
 
 permissions: {}
 
@@ -15,10 +27,10 @@ env:
   SETUPTOOLS_SCM_PRETEND_VERSION: "1.0" # avoid warnings about shallow checkout
 
 jobs:
-  deploy-preview:
+  demo-site:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # push previews to the gh-pages branch
+      contents: write # push the site and the previews to the gh-pages branch
       pull-requests: write # post the preview link comment on PRs
     steps:
       - name: Checkout repository 🛎
@@ -27,78 +39,42 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
+        if: github.event.action != 'closed'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.15"
 
       - name: Install dependencies 📦
+        if: github.event.action != 'closed'
         run: |
-          pip install pygments>=1.5
           pip install -e .[dev]
 
       - name: Check the generated theme docs are up to date 🔍
+        if: github.event.action != 'closed'
         run: |
           python scripts/update_theme_docs.py --check
 
       - name: Build the demo pages 📚
+        if: github.event.action != 'closed'
         run: |
-          python scripts/run_css.py --save-dir docs
+          python scripts/render_html.py
 
-      - name: Deploy PR Preview
+      - name: Deploy or remove the PR preview
         # fork and Dependabot PRs get a read-only token, so the push would fail
         if: >-
-          github.event_name == 'push' ||
-          (github.event.pull_request.head.repo.full_name == github.repository &&
-          github.actor != 'dependabot[bot]')
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.actor != 'dependabot[bot]'
         uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
         with:
           source-dir: docs
           preview-branch: gh-pages
 
-  publish-pages:
-    runs-on: ubuntu-latest
-    needs: deploy-preview
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    permissions:
-      contents: write
-      pages: write
-      id-token: write
-
-    concurrency:
-      group: "pages"
-      cancel-in-progress: false
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Checkout repository 🛎
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Publish the demo site 🚀
+        if: github.event_name == 'push'
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
-          persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.15"
-
-      - name: Install dependencies 📦
-        run: |
-          pip install pygments>=1.5
-          pip install -e .[dev]
-
-      - name: Build the demo pages 📚
-        run: |
-          python scripts/render_html.py
-
-      - name: Setup Pages 🛠
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-
-      - name: Upload artifact 📥
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: "docs"
-      - name: Deploy to GitHub Pages 🚀
-        id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+          branch: gh-pages
+          folder: docs
+          clean-exclude: pr-preview # keep the previews of open PRs
+          force: false
