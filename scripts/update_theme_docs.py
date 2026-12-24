@@ -17,9 +17,6 @@ from inspect import getdoc
 from pathlib import Path
 
 from pygments.style import Style
-from render_html import outdir as html_outdir
-from render_html import render_html
-from theme_utils import find_all_themes_packages, load_style
 
 from a11y_pygments.utils.wcag_contrast import (
     contrast_ratio,
@@ -28,6 +25,9 @@ from a11y_pygments.utils.wcag_contrast import (
     hex_to_rgb01,
     hexstr_without_hash,
 )
+from render_html import outdir as html_outdir
+from render_html import render_html
+from theme_utils import find_all_themes_packages, load_style
 
 HERE = Path(__file__).parent
 REPO = HERE.parent

@@ -25,27 +25,15 @@ repos:
       - id: check-yaml
 
   # python
-  - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.12.0
-    hooks:
-      - id: black
-        exclude: ^scripts/samples/
-
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.6
     hooks:
       - id: ruff-check
+      - id: ruff-format
 
-  - repo: https://github.com/pycqa/isort
-    rev: 10.0.0b3
-    hooks:
-      - id: isort
-        name: isort
-        additional_dependencies: [toml]
-        files: \.py$
-
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: v4.0.0-alpha.8
+  # the official mirror (pre-commit/mirrors-prettier) is archived
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.10.3
     hooks:
       - id: prettier
         types_or: [css, markdown, html]

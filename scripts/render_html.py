@@ -14,6 +14,7 @@ from pathlib import Path
 from pygments import highlight as pygments_highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
+
 from theme_utils import get_themes_names, load_style
 
 # List of available language examples
