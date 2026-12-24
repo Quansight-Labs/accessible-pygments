@@ -6,9 +6,7 @@ import tomllib
 from importlib import import_module
 from pathlib import Path
 
-from pygments.formatters import HtmlFormatter
 from pygments.style import Style
-from pygments.token import Text
 
 log = logging.getLogger(__name__)
 
@@ -55,27 +53,3 @@ def get_themes_names() -> list[str]:
     themes = [x.replace("_", "-") for x in themes]
     log.info(f"Found pygment themes: {themes}")
     return themes
-
-
-def generate_css(themes: list[str], save_dir: str | Path):
-    """Generate a CSS file for each theme, in the css folder of save_dir.
-
-    Args:
-        themes (list): list of themes names
-        save_dir: directory where the css folder is created
-    """
-    css_dir = Path(save_dir) / "css"
-    css_dir.mkdir(parents=True, exist_ok=True)
-
-    for theme in themes:
-        style = load_style(theme)
-        formatter = HtmlFormatter(style=style, full=True, hl_lines=[2, 3, 4])
-        css = formatter.get_style_defs()
-        color = style.style_for_token(Text)["color"]
-        css += (
-            f"\n.highlight {{ background: {style.background_color}; color: #{color}; }}"
-        )
-        out = css_dir / f"{theme.replace('-', '_')}-style.css"
-
-        log.info(f"Saving css to {out}")
-        out.write_text(css)
