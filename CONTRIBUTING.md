@@ -142,7 +142,7 @@ While working on your theme, it might be helpful to generate example HTML files 
 hatch run dev:render_html
 ```
 
-The HTML files are generated from the sample source code files in `test/scripts`, and saved in `docs/_build/<your-theme>`.
+The HTML files are generated from the sample source code files in `scripts/samples`, and saved in `docs/_build/<your-theme>`.
 You can also open `docs/index.html` in your browser to see all the languages at the same time.
 
 ### Generate the documentation

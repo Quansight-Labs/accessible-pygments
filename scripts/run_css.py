@@ -3,7 +3,7 @@ Script to generate the css files for the themes in accessible-pygments.
 
 Usage::
 
-    python test/run_css.py
+    python scripts/run_css.py
 """
 
 import argparse
@@ -11,7 +11,7 @@ import logging
 
 from pathlib import Path
 
-from a11y_pygments.utils.utils import generate_css, get_themes_names
+from theme_utils import generate_css, get_themes_names
 
 if __name__ == "__main__":
     logging.basicConfig(
