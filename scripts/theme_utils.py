@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import logging
-import os
 import tomllib
 
 from importlib import import_module
@@ -13,7 +12,7 @@ from pygments.token import Text
 
 log = logging.getLogger(__name__)
 
-REPO = Path(__file__).parents[2]
+REPO = Path(__file__).parents[1]
 
 
 def find_all_themes_packages() -> list[str]:
@@ -59,11 +58,14 @@ def get_themes_names() -> list[str]:
 
 
 def generate_css(themes: list[str], save_dir: str | Path):
-    """Generate css for the available themes.
+    """Generate a CSS file for each theme, in the css folder of save_dir.
+
     Args:
         themes (list): list of themes names
+        save_dir: directory where the css folder is created
     """
-    assert save_dir, "Must provide directory"
+    css_dir = Path(save_dir) / "css"
+    css_dir.mkdir(parents=True, exist_ok=True)
 
     for theme in themes:
         style = load_style(theme)
@@ -73,15 +75,7 @@ def generate_css(themes: list[str], save_dir: str | Path):
         css += (
             f"\n.highlight {{ background: {style.background_color}; color: #{color}; }}"
         )
-        package = theme.replace("-", "_")
-
-        if not Path(save_dir).joinpath("css").exists():
-            os.mkdir(Path(save_dir).joinpath("css"))
-        if "docs" in save_dir:
-            out = Path(save_dir).joinpath("css", f"{package}-style.css")
-        else:
-            out = Path(save_dir) / package / "style.css"
+        out = css_dir / f"{theme.replace('-', '_')}-style.css"
 
         log.info(f"Saving css to {out}")
-        with open(out, "w") as f:
-            f.write(css)
+        out.write_text(css)

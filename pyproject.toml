@@ -93,8 +93,8 @@ features = ["tests"]
 
 [tool.hatch.envs.dev.scripts]
 lint = "pre-commit run --all-files"
-render_html = "python test/render_html.py"
-create_css = "python test/run_css.py --save-dir docs/_build"
+render_html = "python scripts/render_html.py"
+create_css = "python scripts/run_css.py --save-dir docs/_build"
 update_theme_docs = "python scripts/update_theme_docs.py"
 check_theme_docs = "python scripts/update_theme_docs.py --check"
 
@@ -109,7 +109,7 @@ lines_after_imports = -1
 
 [tool.ruff]
 fix = true
-exclude = ["test/scripts/*.py"]
+exclude = ["scripts/samples/*.py"]
 ignore = [
     "E501",
     # line too long | Black takes care of this

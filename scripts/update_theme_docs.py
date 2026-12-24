@@ -17,8 +17,10 @@ from inspect import getdoc
 from pathlib import Path
 
 from pygments.style import Style
+from render_html import outdir as html_outdir
+from render_html import render_html
+from theme_utils import find_all_themes_packages, load_style
 
-from a11y_pygments.utils.utils import find_all_themes_packages, load_style
 from a11y_pygments.utils.wcag_contrast import (
     contrast_ratio,
     get_wcag_level_large_text,
@@ -32,11 +34,6 @@ REPO = HERE.parent
 THEMES_URL = (
     "https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments"
 )
-
-# TODO fix this hack later when restructuring the repo
-sys.path.append(str(REPO / "test"))
-from render_html import outdir as html_outdir
-from render_html import render_html
 
 log = logging.getLogger(__name__)
 
