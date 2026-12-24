@@ -277,6 +277,9 @@ def update_images(theme: str):
 
 # You can either update one theme at a time or all of them at once
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO, format="%(levelname)s %(name)s: %(message)s"
+    )
     parser = ArgumentParser(
         prog="update_theme_docs",
         description="Updates the generated theme docs in the accessible-pygments repo",

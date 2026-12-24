@@ -14,6 +14,9 @@ from pathlib import Path
 from a11y_pygments.utils.utils import generate_css, get_themes_names
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO, format="%(levelname)s %(name)s: %(message)s"
+    )
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--save-dir",
