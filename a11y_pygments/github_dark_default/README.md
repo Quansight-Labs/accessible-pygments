@@ -1,8 +1,8 @@
-# Github Dark
+# Github Dark Default
 
 This style mimics the github dark default theme from vs code themes.
 
-![Screenshot of the github-dark theme in a bash script](./images/github-dark.png)
+![Screenshot of the github-dark-default theme in a bash script](./images/github-dark-default.png)
 
 ## Colors
 
