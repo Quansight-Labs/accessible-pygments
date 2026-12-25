@@ -6,14 +6,12 @@ build-backend = "hatchling.build"
 name = "accessible-pygments"
 description = "A collection of accessible pygments styles"
 license = { text = "BSD-3-Clause" }
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
     { name = "Stephannie Jimenez Gacha", email = "steff456@hotmail.com" },
     { name = "Tania Allard", email = "trallard@bitsandchips.me" },
 ]
-maintainers = [
-    { name = "Gabriel Fouasnon", email = "gabriel@fouasnon.com" },
-]
+maintainers = [{ name = "Tania Allard", email = "trallard@bitsandchips.me" }]
 keywords = ["a11y", "accessibility", "pygments", "WCAG", "Sphinx"]
 classifiers = [
     "Intended Audience :: Developers",
@@ -24,9 +22,11 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Development Status :: 3 - Alpha",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
