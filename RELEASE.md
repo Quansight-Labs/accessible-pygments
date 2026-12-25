@@ -46,18 +46,22 @@ Follow these instructions to make a new release of the `accessible-pygments` pac
    git clean -xdfi
    ```
 
-7. Tag the release with the version number and push the tag to GitHub
+7. Tag the release with the version number and push the tag to GitHub:
 
    ```bash
    git tag -a vX.X.X -m 'Release x.x.x'
-   git push --tags
+   git push origin vX.X.X
    ```
 
    If you need to course-correct and delete the tag:
 
    ```bash
-    git tag -d vX.X.X
-    git push --delete origin vX.X.X
+   git tag -d vX.X.X
+   git push --delete origin vX.X.X
    ```
 
-8. Check that the release was published correctly
+8. [Create a GitHub release](https://github.com/Quansight-Labs/accessible-pygments/releases/new) from the tag, and use the new section of the `CHANGELOG.md` as its description.
+
+   > Pushing the tag is not enough: the package is only uploaded to PyPI when the GitHub release is published.
+
+9. Check that the "Build and maybe upload PyPI package" workflow passed, and that the new version is on [PyPI](https://pypi.org/project/accessible-pygments/).

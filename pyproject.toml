@@ -81,8 +81,8 @@ dev = [
 ]
 
 [tool.hatch.build.targets]
-sdist = { exclude = ["/.github", "/docs", "/scripts"] }
-wheel = { packages = ["a11y_pygments"] }
+sdist = { exclude = ["/.github", "/docs", "/scripts", "*.png"] }
+wheel = { packages = ["a11y_pygments"], exclude = ["*.png"] }
 
 [tool.hatch.envs.dev]
 features = ["dev"]
@@ -93,31 +93,29 @@ features = ["tests"]
 
 [tool.hatch.envs.dev.scripts]
 lint = "pre-commit run --all-files"
-render_html = "python test/render_html.py"
-create_css = "python test/run_css.py --save-dir docs/_build"
+render_html = "python scripts/render_html.py"
+create_css = "python scripts/run_css.py --save-dir docs/_build"
 update_theme_docs = "python scripts/update_theme_docs.py"
 check_theme_docs = "python scripts/update_theme_docs.py --check"
 
 [tool.hatch.envs.test.scripts]
 tests = "python -m pytest test/test_*.py"
 
-[tool.isort]
-profile = "black"
-skip_gitignore = true
-lines_between_types = 1
-lines_after_imports = -1
-
 [tool.ruff]
 fix = true
-exclude = ["test/scripts/*.py"]
+src = [".", "scripts"]
+exclude = ["scripts/samples"]
+
+[tool.ruff.lint]
 ignore = [
     "E501",
-    # line too long | Black takes care of this
-    "I001",
-    # import sorting | isort takes care of this
+    # line too long | the formatter takes care of this
 ]
 
-[tool.ruff.per-file-ignores]
+[tool.ruff.lint.isort]
+lines-between-types = 1
+
+[tool.ruff.lint.per-file-ignores]
 "a11y_pygments/*/style.py" = [
     "RUF012",
     # Pygments reads `styles` from the class body, ClassVar adds nothing

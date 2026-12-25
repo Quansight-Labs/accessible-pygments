@@ -18,7 +18,6 @@ from pathlib import Path
 
 from pygments.style import Style
 
-from a11y_pygments.utils.utils import find_all_themes_packages, load_style
 from a11y_pygments.utils.wcag_contrast import (
     contrast_ratio,
     get_wcag_level_large_text,
@@ -26,17 +25,15 @@ from a11y_pygments.utils.wcag_contrast import (
     hex_to_rgb01,
     hexstr_without_hash,
 )
+from render_html import outdir as html_outdir
+from render_html import render_html
+from theme_utils import find_all_themes_packages, load_style
 
 HERE = Path(__file__).parent
 REPO = HERE.parent
 THEMES_URL = (
     "https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments"
 )
-
-# TODO fix this hack later when restructuring the repo
-sys.path.append(str(REPO / "test"))
-from render_html import outdir as html_outdir
-from render_html import render_html
 
 log = logging.getLogger(__name__)
 
@@ -277,6 +274,9 @@ def update_images(theme: str):
 
 # You can either update one theme at a time or all of them at once
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO, format="%(levelname)s %(name)s: %(message)s"
+    )
     parser = ArgumentParser(
         prog="update_theme_docs",
         description="Updates the generated theme docs in the accessible-pygments repo",

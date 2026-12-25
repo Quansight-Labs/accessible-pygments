@@ -3,9 +3,10 @@ Script to create individual HTML samples for each of the themes in accessible-py
 
 Usage::
 
-    python test/render_html.py
+    python scripts/render_html.py
 """
 
+import logging
 import os
 
 from pathlib import Path
@@ -14,7 +15,7 @@ from pygments import highlight as pygments_highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 
-from a11y_pygments.utils.utils import get_themes_names, load_style
+from theme_utils import get_themes_names, load_style
 
 # List of available language examples
 languages = {
@@ -46,7 +47,6 @@ def render_html(themes: list, languages=languages, outdir=outdir):
         os.mkdir(outdir)
 
     for theme in themes:
-
         theme_outdir = outdir / theme
         if not theme_outdir.exists():
             os.mkdir(theme_outdir)
@@ -57,7 +57,7 @@ def render_html(themes: list, languages=languages, outdir=outdir):
 
         for language in languages:
             ext = languages[language]
-            name = HERE / "scripts" / f"test.{ext}"
+            name = HERE / "samples" / f"test.{ext}"
 
             with open(name, "r") as f:
                 lines = f.read()
@@ -71,6 +71,9 @@ def render_html(themes: list, languages=languages, outdir=outdir):
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO, format="%(levelname)s %(name)s: %(message)s"
+    )
     # get names of all themes
     themes = get_themes_names()
     render_html(themes)
