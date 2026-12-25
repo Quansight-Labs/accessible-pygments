@@ -58,7 +58,6 @@ You will need to have the following installed locally:
    │ default │ virtual │              │                   │
    ├─────────┼─────────┼──────────────┼───────────────────┤
    │ dev     │ virtual │ dev          │ check_theme_docs  │
-   │         │         │              │ create_css        │
    │         │         │              │ lint              │
    │         │         │              │ render_html       │
    │         │         │              │ update_theme_docs │
@@ -83,8 +82,8 @@ You can generate individual HTML files for each of the themes included in `acces
 hatch run dev:render_html
 ```
 
-This will add the HTML files under `docs/` for each supported theme.
-We recommend using your favorite browser to see the rich HTML output.
+This will add the HTML files under `docs/_build` for each supported theme.
+Open `docs/index.html` in your browser to see them all in the demo page. This is the same page that we publish and use for the PR previews.
 
 ### Linting and formatting
 
