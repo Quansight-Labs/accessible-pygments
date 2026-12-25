@@ -16,11 +16,11 @@ from pygments.token import (
 
 
 class Colors:
-    comment = "#515151"
+    comment = "#6e6e6e"
     red = "#d71835"
-    orange = "#7f4707"
-    yellow = "#7f4707"
-    green = "#116633"
+    orange = "#8d541a"
+    yellow = "#8d541a"
+    green = "#1e6f3b"
     blue = "#00749c"
     purple = "#8045e5"
     black = "#1e1e1e"
