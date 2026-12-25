@@ -8,7 +8,7 @@ This style mimics the github dark default theme from vs code themes.
 
 Background color: ![#0d1117](https://via.placeholder.com/20/0d1117/0d1117.png) `#0d1117`
 
-Highlight color: ![#6e7681](https://via.placeholder.com/20/6e7681/6e7681.png) `#6e7681`
+Highlight color: ![#6e768182](https://via.placeholder.com/20/6e768182/6e768182.png) `#6e768182`
 
 **WCAG compliance**
 

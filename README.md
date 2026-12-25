@@ -1,131 +1,148 @@
-# Accessible pygments themes
+# Accessible Pygments themes
 
-[![conda version](https://img.shields.io/conda/vn/conda-forge/accessible-pygments?color=0553F2&style=flat.svg)](https://anaconda.org/conda-forge/accessible-pygments)
-[![pip version](https://img.shields.io/pypi/v/accessible-pygments?color=0553F2&flat.svg)](https://pypi.org/project/accessible-pygments/)
-[![conda-forge downloads](https://img.shields.io/conda/dn/conda-forge/accessible-pygments?color=0553F2&label=conda-forge%20downloads%20&flat.svg)](https://anaconda.org/conda-forge/accessible-pygments)
-[![pip downloads](https://img.shields.io/pypi/dm/accessible-pygments?color=0553F2&label=PyPI%20downloads&flat.svg)](https://pypi.org/project/accessible-pygments/)
-[![accessible-pygments demo page](https://img.shields.io/badge/Demo-Click%20this%20badge!%20✨-blueviolet?flat.svg)](https://quansight-labs.github.io/accessible-pygments/)
-[![License](https://img.shields.io/badge/License-BSD%203--Clause-blue.svg)](./LICENSE)
+Color themes that make the code in your documentation easier to read, including for people with low vision or color blindness.
+They work anywhere [Pygments](https://pygments.org/) does, such as Sphinx, and you can switch to one by changing a style name.
+Unlike most Pygments styles, every theme here meets the WCAG contrast guidelines, and we check it automatically.
 
-## Table of contents
+- **Readable.** Text has a contrast of at least 4.5:1 against the theme background (WCAG AA), and at least 7:1 (AAA) in some themes. Only 9 of the 50 styles built into Pygments 2.21.1 reach 4.5:1.
+- **16 themes.** 7 light and 9 dark, including versions of the GitHub, Gotthard and Blinds themes.
+- **Color-blind friendly options.** They are marked in the [list of themes](https://github.com/Quansight-Labs/accessible-pygments#themes-).
+- **Already in use.** The [PyData Sphinx Theme](https://github.com/pydata/pydata-sphinx-theme) uses the `a11y-high-contrast` themes by default.
+- **Lightweight.** Pygments is the only dependency.
 
-- [Accessible pygments themes](#accessible-pygments-themes)
-  - [Table of contents](#table-of-contents)
-  - [Accessibility details ♿️](#accessibility-details-️)
-    - [WCAG 2.1 - AAA compliant](#wcag-21---aaa-compliant)
-    - [WCAG 2.1 - AA compliant](#wcag-21---aa-compliant)
-  - [Documentation 📖](#documentation-)
-    - [Installation 💻](#installation-)
-    - [Using the themes directly in your code or app](#using-the-themes-directly-in-your-code-or-app)
-    - [Using the themes in your Sphinx documentation](#using-the-themes-in-your-sphinx-documentation)
-  - [Development and contribution 🌱](#development-and-contribution-)
-  - [Acknowledgments 🤝](#acknowledgments-)
-  - [License 📑](#license-)
+| `a11y-light`                                                                                                                                                                                                                                     | `a11y-dark`                                                                                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ![Bash script in the a11y-light theme: dark text with red, green, purple and brown accents on a light gray background](https://raw.githubusercontent.com/Quansight-Labs/accessible-pygments/main/a11y_pygments/a11y_light/images/a11y-light.png) | ![Bash script in the a11y-dark theme: light text with orange, green, yellow and lilac accents on a dark gray background](https://raw.githubusercontent.com/Quansight-Labs/accessible-pygments/main/a11y_pygments/a11y_dark/images/a11y-dark.png) |
 
-This package includes a collection of accessible themes for [pygments](https://pygments.org/) based on multiple open-source syntax highlighting themes. The images below show all the themes side by side.
+✨ **[Try all the themes in the online demo](https://quansight-labs.github.io/accessible-pygments/)** ✨
 
-![Display of all the light themes side by side](./docs/light_themes.png)
+In Sphinx, using a theme takes one line in `conf.py`:
 
-![Display of all dark themes side by side](./docs/dark_themes.png)
-
-:sparkles: To see examples of the themes in action [visit our online demo](https://quansight-labs.github.io/accessible-pygments/) :sparkles:
-
-## Accessibility details ♿️
-
-> [!Note]
-> What do we mean by accessible? In this context we are specifically referring to themes which meet the [WCAG 2.1 criteria for color contrast](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html).
-> Some themes included are also color-blind friendly.
-
-### WCAG 2.1 - AAA compliant
-
-The following themes are AAA compliant with [WCAG 2.1 criteria for color contrast](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html).
-
-- [`a11y-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/a11y_dark)
-- [`a11y-high-contrast-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/a11y_high_contrast_dark)
-- [`pitaya-smoothie`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/pitaya_smoothie) - Color-blind friendly.
-- [`github-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_light) - Color-blind friendly.
-- [`github-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_dark) - Color-blind friendly.
-- [`github-light-colorblind`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_light_colorblind) - Color-blind friendly.
-- [`github-dark-colorblind`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_dark_colorblind) - Color-blind friendly.
-- [`github-light-high-contrast`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_light_high_contrast) - Color-blind friendly.
-- [`github-dark-high-contrast`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_dark_high_contrast) - Color-blind friendly.
-- [`gotthard-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/gotthard_dark) - Color-blind friendly.
-
-### WCAG 2.1 - AA compliant
-
-The following themes are AA compliant with [WCAG 2.1 criteria for color contrast](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html).
-
-- [`a11y-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/a11y_light)
-- [`a11y-high-contrast-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/a11y_high_contrast_light)
-- [`gotthard-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/gotthard_light) - Color-blind friendly.
-- [`blinds-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/blinds_light) - Color-blind friendly.
-- [`blinds-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/blinds_dark) - Color-blind friendly.
-- [`greative`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/greative) - Accessible to most forms of colorblindness and low light settings.
-
-## Documentation 📖
-
-### Installation 💻
-
-`accessible-pygments` is available through pip and conda.
-
-You can install it through the following commands:
-
-```bash
-conda install -c conda-forge accessible-pygments
-
-# if you prefer using mamba
-mamba install -c conda-forge accessible-pygments
+```python
+pygments_style = "a11y-light"
 ```
+
+---
+
+## Getting started 📖
+
+### 1. Install the package 💻
+
+You need Python 3.11 or newer. Use pip:
 
 ```bash
 pip install accessible-pygments
 ```
 
-If you prefer to install the themes directly from the source:
+or conda:
 
 ```bash
-# clone the repository
-git clone git@github.com:Quansight-Labs/accessible-pygments.git
-cd accessible-pygments
-
-pip install .
+conda install -c conda-forge accessible-pygments
 ```
 
-### Using the themes directly in your code or app
+If you build your documentation in CI, add `accessible-pygments` to its dependencies too.
 
-If you want to directly use the themes in your code, you can do so by importing the theme and passing it to the `style` argument of the `HtmlFormatter` class.
+### 2. Choose a theme
+
+Pick one from the [demo](https://quansight-labs.github.io/accessible-pygments/) or the [list of themes](https://github.com/Quansight-Labs/accessible-pygments#themes-), and use its name in the next step.
+
+### 3. Use the theme
+
+#### In Sphinx
+
+Set the style in your `conf.py` file, then build your documentation as usual:
 
 ```python
-from pygments.formatters import HtmlFormatter
-HtmlFormatter(style='a11y-light').style
-<class 'accessible-pygments.A11yLight'>
+pygments_style = "a11y-light"
 ```
 
-### Using the themes in your Sphinx documentation
+Some Sphinx themes have a dark mode with its own style. In [Furo](https://pradyunsg.me/furo/):
 
-1. You will need to add `accessible-pygments` as a dependency to your documentation:
+```python
+pygments_style = "a11y-light"
+pygments_dark_style = "a11y-dark"
+```
 
-   ```toml
-   # for example if using a pyproject.toml file
-   dependencies=["accessible-pygments"]
-   ```
+In the [PyData Sphinx Theme](https://pydata-sphinx-theme.readthedocs.io/):
 
-2. Modify your `conf.py` file to specify the `accessible-pygments` style:
+```python
+html_theme_options = {
+    "pygments_light_style": "a11y-light",
+    "pygments_dark_style": "a11y-dark",
+}
+```
 
-   ```python
-   pygments_style = "a11y-light"
-   ```
+#### In Python
 
-3. Build your documentation as usual.
+Pass the theme name to any Pygments formatter:
 
-## Development and contribution 🌱
+```python
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import PythonLexer
 
-You can find our contribution guides on [CONTRIBUTING.md](CONTRIBUTING.md).
-We aim to build a safe and inclusive community, so we have a [Code of Conduct](CODE_OF_CONDUCT.md) that we ask everyone to follow.
+formatter = HtmlFormatter(style="a11y-dark", full=True)
+html = highlight('print("Hello")', PythonLexer(), formatter)
+```
+
+#### As a CSS file
+
+Generate a stylesheet for HTML that is already highlighted with Pygments:
+
+```bash
+pygmentize -S a11y-light -f html -a .highlight > pygments.css
+```
+
+---
+
+## Themes ♿
+
+The themes are grouped by the [WCAG 2.1 contrast level](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html) that all their text colors meet.
+Each link has a screenshot and the contrast ratio of every color.
+
+> **Highlighted lines:** the levels are measured on the theme background.
+> Text on highlighted lines can have a lower contrast, as described in [issue #36](https://github.com/Quansight-Labs/accessible-pygments/issues/36).
+
+### WCAG AAA: contrast of at least 7:1
+
+<!-- themes-aaa:start, generated by scripts/update_theme_docs.py -->
+
+- [`a11y-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/a11y_dark)
+- [`a11y-high-contrast-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/a11y_high_contrast_dark)
+- [`a11y-high-contrast-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/a11y_high_contrast_light)
+- [`github-dark-colorblind`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_dark_colorblind) - Color-blind friendly.
+- [`github-dark-high-contrast`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_dark_high_contrast) - Color-blind friendly.
+
+<!-- themes-aaa:end -->
+
+### WCAG AA: contrast of at least 4.5:1
+
+<!-- themes-aa:start, generated by scripts/update_theme_docs.py -->
+
+- [`a11y-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/a11y_light)
+- [`blinds-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/blinds_dark) - Color-blind friendly.
+- [`blinds-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/blinds_light) - Color-blind friendly.
+- [`github-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_dark) - Color-blind friendly.
+- [`github-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_light) - Color-blind friendly.
+- [`github-light-colorblind`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_light_colorblind) - Color-blind friendly.
+- [`github-light-high-contrast`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/github_light_high_contrast) - Color-blind friendly.
+- [`gotthard-dark`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/gotthard_dark) - Color-blind friendly.
+- [`gotthard-light`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/gotthard_light) - Color-blind friendly.
+- [`greative`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/greative) - Accessible to most forms of colorblindness and low light settings.
+- [`pitaya-smoothie`](https://github.com/Quansight-Labs/accessible-pygments/tree/main/a11y_pygments/pitaya_smoothie) - Color-blind friendly.
+
+<!-- themes-aa:end -->
+
+---
+
+## Contributing 🌱
+
+New themes, fixes and ideas are welcome. The [contributing guide](CONTRIBUTING.md) explains how to set up the project and add a theme.
+Everyone taking part is asked to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Acknowledgments 🤝
 
-We want to thank the following sources for being the source of inspiration for one or more themes that are available in this repository,
+These projects inspired one or more of the themes:
 
 - [a11y dark and light syntax highlighting](https://github.com/ericwbailey/a11y-syntax-highlighting).
 - [pitaya smoothie VSCode theme](https://github.com/trallard/pitaya_smoothie).
@@ -136,4 +153,4 @@ We want to thank the following sources for being the source of inspiration for o
 
 ## License 📑
 
-`accessible-pygments` is licensed under the [OSI BSD-3 Clause license](./LICENSE).
+[BSD 3-Clause](LICENSE)

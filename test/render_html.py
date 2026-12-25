@@ -13,9 +13,8 @@ from pathlib import Path
 from pygments import highlight as pygments_highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
-from pygments.styles import get_style_by_name
 
-from a11y_pygments.utils.utils import get_themes_names
+from a11y_pygments.utils.utils import get_themes_names, load_style
 
 # List of available language examples
 languages = {
@@ -52,7 +51,7 @@ def render_html(themes: list, languages=languages, outdir=outdir):
         if not theme_outdir.exists():
             os.mkdir(theme_outdir)
 
-        style = get_style_by_name(theme)
+        style = load_style(theme)
         # ref: https://pygments.org/docs/formatters/#HtmlFormatter
         formatter = HtmlFormatter(style=style, full=True, hl_lines=[2, 3, 4])
 
