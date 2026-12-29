@@ -16,6 +16,7 @@ Highlight color: ![#ffd9002e](https://via.placeholder.com/20/ffd9002e/ffd9002e.p
 | ------------------------------------------------- | --------- | -------- | ----------- | ---------- |
 | ![#ffd900](../../a11y_pygments/assets/ffd900.png) | `#ffd900` | 10.2 : 1 | AAA         | AAA        |
 | ![#ffa07a](../../a11y_pygments/assets/ffa07a.png) | `#ffa07a` | 7.1 : 1  | AAA         | AAA        |
+| ![#ffb38a](../../a11y_pygments/assets/ffb38a.png) | `#ffb38a` | 8.1 : 1  | AAA         | AAA        |
 | ![#abe338](../../a11y_pygments/assets/abe338.png) | `#abe338` | 9.3 : 1  | AAA         | AAA        |
 | ![#00e0e0](../../a11y_pygments/assets/00e0e0.png) | `#00e0e0` | 8.6 : 1  | AAA         | AAA        |
 | ![#dcc6e0](../../a11y_pygments/assets/dcc6e0.png) | `#dcc6e0` | 8.9 : 1  | AAA         | AAA        |

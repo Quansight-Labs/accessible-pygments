@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from pygments.styles import get_style_by_name
+from pygments.token import Generic
 
 import a11y_pygments
 
@@ -46,3 +47,40 @@ def test_theme_meets_wcag_aa(theme):
             failures[str(token)] = round(contrast, 2)
 
     assert not failures
+
+
+@pytest.mark.parametrize(
+    "theme", ["a11y-high-contrast-light", "a11y-high-contrast-dark"]
+)
+def test_high_contrast_diff_highlighting(theme):
+    style = get_style_by_name(theme)
+    tokens = (
+        Generic.Deleted,
+        Generic.Inserted,
+        Generic.Heading,
+        Generic.Subheading,
+    )
+    rules = [style.style_for_token(token) for token in tokens]
+    assert all(rule["color"] for rule in rules)
+    assert len({rule["color"] for rule in rules}) == len(tokens)
+    # Composite translucent line highlights over the theme background.
+    highlight_background = hex_to_rgb01(style.highlight_color[:7])
+    if len(style.highlight_color) == 9:
+        alpha = int(style.highlight_color[7:], 16) / 255
+        highlight_background = tuple(
+            alpha * highlight + (1 - alpha) * background
+            for highlight, background in zip(
+                highlight_background, hex_to_rgb01(style.background_color)
+            )
+        )
+    for rule in rules:
+        foreground = hex_to_rgb01(f"#{rule['color']}")
+        background = hex_to_rgb01(
+            f"#{rule['bgcolor']}" if rule["bgcolor"] else style.background_color
+        )
+        assert contrast_ratio(foreground, background) >= 7
+        assert contrast_ratio(foreground, highlight_background) >= 4.5
+
+    # Separate file metadata from hunks with a non-color cue, too.
+    assert style.style_for_token(Generic.Heading)["bold"]
+    assert not style.style_for_token(Generic.Subheading)["bold"]

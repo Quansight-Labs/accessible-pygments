@@ -25,6 +25,7 @@ languages = {
     "html": "html",
     "css": "css",
     "markdown": "md",
+    "diff": "diff",
 }
 
 # Setting directories
@@ -56,6 +57,10 @@ def render_html(themes: list, languages=languages, outdir=outdir):
         formatter = HtmlFormatter(style=style, full=True, hl_lines=[2, 3, 4])
 
         for language in languages:
+            sample_formatter = formatter
+            if language == "diff":
+                # Diff already marks changed lines; keep its file headers unobscured.
+                sample_formatter = HtmlFormatter(style=style, full=True)
             ext = languages[language]
             name = HERE / "samples" / f"test.{ext}"
 
@@ -63,7 +68,7 @@ def render_html(themes: list, languages=languages, outdir=outdir):
                 lines = f.read()
 
             lexer = get_lexer_by_name(language, stripall=True)
-            result = pygments_highlight(lines, lexer, formatter)
+            result = pygments_highlight(lines, lexer, sample_formatter)
 
             out = theme_outdir / f"{ext}.html"
             with open(out, "w") as f:

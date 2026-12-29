@@ -1,0 +1,10 @@
+diff --git a/greetings.py b/greetings.py
+index 6ab12cd..9ef34ab 100644
+--- a/greetings.py
++++ b/greetings.py
+@@ -1,3 +1,4 @@
+ def greet(name):
+-    return "Hello, " + name
++    """Return a friendly greeting."""
++    return f"Hello, {name}!"
+ print(greet("world"))
