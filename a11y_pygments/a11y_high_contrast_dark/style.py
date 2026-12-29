@@ -18,6 +18,7 @@ from pygments.token import (
 class Colors:
     comment = "#ffd900"
     red = "#ffa07a"
+    diff_deleted = "#ffb38a"
     orange = "#ffd900"
     yellow = "#ffd900"
     green = "#abe338"
@@ -92,7 +93,7 @@ class Theme(Style):
         # String.Single:             "",            # class: 's1'
         String.Symbol: Colors.blue,  # class: 'ss'
         # Generic:                   "",            # class: 'g'
-        Generic.Deleted: Colors.red,  # class: 'gd'
+        Generic.Deleted: Colors.diff_deleted,  # class: 'gd'
         Generic.Emph: "italic",  # class: 'ge'
         # Generic.Error:             "",            # class: 'gr'
         Generic.Heading: f"bold {Colors.blue}",  # class: 'gh'

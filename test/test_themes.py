@@ -63,12 +63,23 @@ def test_high_contrast_diff_highlighting(theme):
     rules = [style.style_for_token(token) for token in tokens]
     assert all(rule["color"] for rule in rules)
     assert len({rule["color"] for rule in rules}) == len(tokens)
+    # Composite translucent line highlights over the theme background.
+    highlight_background = hex_to_rgb01(style.highlight_color[:7])
+    if len(style.highlight_color) == 9:
+        alpha = int(style.highlight_color[7:], 16) / 255
+        highlight_background = tuple(
+            alpha * highlight + (1 - alpha) * background
+            for highlight, background in zip(
+                highlight_background, hex_to_rgb01(style.background_color)
+            )
+        )
     for rule in rules:
         foreground = hex_to_rgb01(f"#{rule['color']}")
         background = hex_to_rgb01(
             f"#{rule['bgcolor']}" if rule["bgcolor"] else style.background_color
         )
         assert contrast_ratio(foreground, background) >= 7
+        assert contrast_ratio(foreground, highlight_background) >= 4.5
 
     # Separate file metadata from hunks with a non-color cue, too.
     assert style.style_for_token(Generic.Heading)["bold"]
